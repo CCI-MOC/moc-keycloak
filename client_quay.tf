@@ -62,7 +62,11 @@ resource "keycloak_openid_client_default_scopes" "quay" {
 resource "aws_secretsmanager_secret" "quay_oidc" {
   count = var.use_secrets_manager ? 1 : 0
 
-  name                    = "cluster/compliant-dev-infra/quay-oidc"
+  # Must match cluster/*/keycloak-oidc* : that is the only prefix this repo's
+  # GitHub Actions role may write, set as rw_secret_prefixes in moc-aws. A
+  # name outside it fails the apply with AccessDeniedException on
+  # CreateSecret, after the Keycloak client has already been created.
+  name                    = "cluster/compliant-dev-infra/keycloak-oidc-quay"
   description             = "Keycloak client_id and client_secret for the MOC Quay registry on compliant-dev-infra"
   recovery_window_in_days = 0
 }

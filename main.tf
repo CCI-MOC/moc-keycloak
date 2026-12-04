@@ -74,6 +74,12 @@ locals {
       client_secret_name     = "cluster/bu-ist-demo-infra/hostedcluster/bu-ist-demo-workload0/keycloak-oidc"
       keycloak_client_uuid   = "bu-ist-demo-workload0"
     }
+    se_prod_hub = {
+      cluster_name           = "se-prod-hub"
+      openshift_redirect_uri = "https://oauth-openshift.apps.hub.se.massopen.cloud/oauth2callback/mocsso"
+      client_secret_name     = "cluster/se-prod-hub/keycloak-oidc"
+      keycloak_client_uuid   = "se-prod-hub"
+    }
   }
 }
 

@@ -80,6 +80,12 @@ locals {
       client_secret_name     = "cluster/se-prod-hub/keycloak-oidc"
       keycloak_client_uuid   = "se-prod-hub"
     }
+    se_core = {
+      cluster_name           = "se-core"
+      openshift_redirect_uri = "https://oauth-openshift.apps.core.se.massopen.cloud/oauth2callback/mocsso"
+      client_secret_name     = "cluster/se-core/keycloak-oidc"
+      keycloak_client_uuid   = "se-core"
+    }
   }
 }
 

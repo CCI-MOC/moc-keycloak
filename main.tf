@@ -80,6 +80,12 @@ locals {
       client_secret_name     = "cluster/se-prod-hub/keycloak-oidc"
       keycloak_client_uuid   = "se-prod-hub"
     }
+    se_staging_workload0 = {
+      cluster_name           = "se-staging-workload0"
+      openshift_redirect_uri = "https://oauth-workload0-staging.hcp-int.hub.se.massopen.cloud:443/oauth2callback/mocsso"
+      client_secret_name     = "cluster/se-prod-hub/hostedcluster/se-staging-workload0/keycloak-oidc"
+      keycloak_client_uuid   = "se-staging-workload0"
+    }
     se_core = {
       cluster_name           = "se-core"
       openshift_redirect_uri = "https://oauth-openshift.apps.core.se.massopen.cloud/oauth2callback/mocsso"

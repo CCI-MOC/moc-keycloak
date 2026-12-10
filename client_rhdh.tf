@@ -38,6 +38,7 @@ resource "keycloak_openid_client_default_scopes" "rhdh_andalusia_test" {
 
   default_scopes = [
     "profile",
+    "email",
     keycloak_openid_client_scope.openid.name,
     keycloak_openid_client_scope.groups.name,
   ]
